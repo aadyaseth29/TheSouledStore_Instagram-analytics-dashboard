@@ -1,0 +1,192 @@
+:root {
+  --bg-color: #fa5757; /* Deep slate background */
+  --text-primary: #ffffff; /* Crisp white */
+  --text-secondary:  #a3a3a3; /* Light gray for secondary text */
+  --accent-color: #E11B22; 
+  --accent-hover:#ff2a31;/* Vibrant blue for active state */
+  --card-bg: #171717; /* Slightly lighter slate for cards */
+  --border-color:#262626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  /* Using system fonts for a clean, modern look */
+  font-family: Arial, Helvetica, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+  width: 100%;
+  max-width: 1000px;
+  padding: 60px 20px;
+}
+
+.dashboard-header {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.title-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.title-wrapper h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.title-wrapper .icon {
+  font-size: 32px;
+}
+
+/* Sorting Buttons */
+.sort-controls {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 60px;
+}
+
+.sort-button {
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  padding: 10px 24px;
+  border-radius: 30px; /* Gives the pill shape */
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+/* Hover effect */
+.sort-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+/* Active State */
+.sort-button.active {
+  background: #ffffff; /* Crisp white button */
+  color: #E11B22; /* Souled Store red text */
+  border-color: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Soft shadow so it floats */
+  font-weight: 600; /* Make it a bit bolder */
+}
+
+/* Empty State Card */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.empty-state-icon {
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  opacity: 0.5; /* Dims the icon slightly */
+}
+
+.empty-state h2 {
+  font-size: 22px;
+  margin: 0 0 12px 0;
+  font-weight: 600;
+}
+
+.empty-state p {
+  color: var(--text-secondary);
+  font-size: 16px;
+  max-width: 420px;
+  margin: 0;
+  line-height: 1.5;
+}
+/* Table Styles */
+.table-container {
+  width: 100%;
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  overflow: hidden; /* Keeps the rounded corners clean */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.analytics-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.analytics-table th {
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--text-secondary);
+  font-weight: 600;
+  padding: 16px 24px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.analytics-table td {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+.analytics-table tr:last-child td {
+  border-bottom: none;
+}
+
+.analytics-table tbody tr {
+  transition: background 0.2s;
+}
+
+.analytics-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03); /* Subtle hover effect on rows */
+}
+
+.product-name {
+  font-weight: 500;
+}
+
+.metric-cell {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #c92685;
+}
+
+/* Spinner for loading state */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-left-color: var(--accent-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
